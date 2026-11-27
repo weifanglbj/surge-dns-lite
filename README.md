@@ -15,4 +15,8 @@ V1.0 国内/国外双 DNS 智能分流 + 广告与追踪域名拦截。
 https://raw.githubusercontent.com/weifanglbj/surge-dns-lite/main/dns-lite.sgmodule
 ```
 
-开了之后如果哪个网站打不开, 先点 Surge 里的 DNS 清理缓存, 还不行就把这个模块关掉。
+## DNS 清理缓存
+
+模块带一个 "DNS 清理缓存" 面板 (脚本原作者 zZPiglet), 在 Surge 面板里点右上角刷新按钮, 才会清理 DNS 缓存。
+
+开了之后如果哪个网站打不开, 先点面板右上角刷新清一下 DNS 缓存, 还不行就把这个模块关掉。

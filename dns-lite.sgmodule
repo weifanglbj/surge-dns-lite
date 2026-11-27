@@ -16,3 +16,10 @@ encrypted-dns-follow-outbound-mode = false
 [Rule]
 # 广告与追踪域名拦截 (blackmatrix7 Advertising 规则集)
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Advertising/Advertising.list,REJECT
+
+[Script]
+# DNS 清理缓存面板: 在 Surge 面板里点右上角刷新按钮, 才会清理 DNS 缓存 (原作者 zZPiglet)
+flushDNS = type=generic, timeout=10, script-path=https://raw.githubusercontent.com/weifanglbj/surge-dns-lite/main/flush-dns.js, argument=title=DNS 清理缓存&icon=arrow.clockwise&color=#3d3d5b&server=false
+
+[Panel]
+flushDNS = script-name=flushDNS, update-interval=600
