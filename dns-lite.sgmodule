@@ -1,5 +1,5 @@
 #!name=DNS Lite
-#!desc=V1.0 国内/国外双 DNS 智能分流 + 广告与追踪域名拦截。国内域名走国内 DNS，其余走国外加密 DNS。
+#!desc=V1.2 国内/国外双 DNS 智能分流 + 广告与追踪域名拦截 + DNS 清理缓存面板(显示缓存条目数, 刷新后回读核对)。
 #!author=yoki
 #!category=DNS
 
@@ -18,8 +18,12 @@ encrypted-dns-follow-outbound-mode = false
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Advertising/Advertising.list,REJECT
 
 [Script]
-# DNS 清理缓存面板: 在 Surge 面板里点右上角刷新按钮, 才会清理 DNS 缓存 (原作者 zZPiglet)
-flushDNS = type=generic, timeout=10, script-path=https://raw.githubusercontent.com/weifanglbj/surge-dns-lite/main/flush-dns.js, argument=title=DNS 清理缓存&icon=arrow.clockwise&color=#3d3d5b&server=false
+# DNS 清理缓存面板: 许舟的 dnsrefresh 模块 (https://son.zhiaon.top/m/dnsrefresh.sgmodule)
+# 比之前 zZPiglet 版好在: 面板显示缓存条目数/本地映射/上次刷新; 点右上角刷新后会回读条目数核对,
+# 真清掉了、缓存本来为空、接口成功但条数没降、失败, 都如实显示, 不假装成功; 5 秒防连点冷却。
+# 脚本直接引用原作者的 raw 链接, 跟随原作者更新。
+DNSCacheRefresh = type=generic, timeout=20, script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/dns-refresh.js, script-update-interval=86400
 
 [Panel]
-flushDNS = script-name=flushDNS, update-interval=600
+# DNS 清理缓存面板在 代理 页显示; 点右上角刷新按钮才执行清理, 自动刷新只读状态不清缓存
+DNSCacheRefresh = title="DNS 清理缓存", content="缓存条目: -\n本地映射: -\n上次刷新: -\n点右上角 ⟳ 执行刷新", style=info, script-name=DNSCacheRefresh, update-interval=30
